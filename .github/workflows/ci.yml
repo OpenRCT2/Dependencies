@@ -1,7 +1,7 @@
 name: CI
 on: [push, pull_request]
 env:
-  VCPKG_COMMIT_HASH: 120deac3062162151622ca4860575a33844ba10b
+  VCPKG_COMMIT_HASH: 66627352a6f9913c1e29d5776c1df82d8730e824
 jobs:
   get_version:
     name: Get version
