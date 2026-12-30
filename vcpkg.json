@@ -42,5 +42,6 @@
             "version": "2022-07-12#5",
             "$explanation": "https://github.com/OpenRCT2/OpenRCT2/issues/22003"
         }
-    ]
+    ],
+    "builtin-baseline": "120deac3062162151622ca4860575a33844ba10b"
 }
