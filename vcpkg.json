@@ -41,11 +41,6 @@
             "name": "breakpad",
             "version": "2022-07-12#5",
             "$explanation": "https://github.com/OpenRCT2/OpenRCT2/issues/22003"
-        },
-        {
-            "name": "nlohmann-json",
-            "$explanation": "3.12.0 contains a major issue related to utf8 strings. Should be fixed when 3.12.1 releases",
-            "version": "3.11.3#1"
         }
     ]
 }
