@@ -20,6 +20,10 @@
         "libflac",
         "libogg",
         "libpng",
+        {
+            "name": "libressl",
+            "platform": "!windows"
+        },
         "libvorbis",
         {
             "name": "libzip",
