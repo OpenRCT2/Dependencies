@@ -33,5 +33,13 @@
         "sdl2",
         "zlib",
         "zstd"
-    ]
+    ],
+    "overrides": [
+        {
+            "name": "breakpad",
+            "version": "2022-07-12#5",
+            "$explanation": "https://github.com/OpenRCT2/OpenRCT2/issues/22003"
+        }
+    ],
+    "builtin-baseline": "30ac93520ae90b0940ba32276fe2b96c98b5d6ff"
 }
