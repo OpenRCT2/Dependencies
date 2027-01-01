@@ -1,7 +1,7 @@
 name: CI
 on: [push, pull_request]
 env:
-  VCPKG_COMMIT_HASH: 120deac3062162151622ca4860575a33844ba10b
+  VCPKG_COMMIT_HASH: 66627352a6f9913c1e29d5776c1df82d8730e824
 jobs:
   get_version:
     name: Get version
@@ -10,7 +10,7 @@ jobs:
       version: ${{ steps.get_version.outputs.version }}
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Get the version
         id: get_version
         run: |
@@ -39,7 +39,7 @@ jobs:
           - triplet: arm64-windows-static
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - uses: lukka/get-cmake@latest
       - name: Install vcpkg and packages
         uses: lukka/run-vcpkg@v11
@@ -61,18 +61,18 @@ jobs:
           sha256sum installed/openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}.zip > ../openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}.zip.sha256
           popd
       - name: Upload zipped libraries as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}.zip
           path: ${{ github.workspace }}/vcpkg/installed/openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}.zip
       - name: Upload sha256 as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}.zip.sha256
           path: ${{ github.workspace }}/openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}.zip.sha256
   macos-build:
     name: macOS
-    runs-on: macos-15
+    runs-on: macos-latest
     needs: get_version
     if: always()
     strategy:
@@ -84,7 +84,7 @@ jobs:
     steps:
       # needed for vcpkg.json
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install prerequisites
         shell: bash
         run: |
@@ -106,21 +106,21 @@ jobs:
           pushd ${{ github.workspace }}/vcpkg/installed/${{ matrix.triplet }}
           zip -rXy ../openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}-macos-dylibs.zip * -x '*/.*'
       - name: Upload zip as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}-macos-dylibs.zip
           path: ${{ github.workspace }}/vcpkg/installed/openrct2-libs-v${{ needs.get_version.outputs.version }}-${{ matrix.triplet }}-macos-dylibs.zip
 
   macos-package:
     name: macOS package universal library
-    runs-on: macos-15
+    runs-on: macos-latest
     needs: [macos-build, get_version]
     if: always()
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Download All Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: openrct2-libs-v*-macos-dylibs.zip
       - name: Create Universal Library
@@ -131,7 +131,7 @@ jobs:
           unzip -qo openrct2-libs-v${{ needs.get_version.outputs.version }}-x64-osx-openrct2-macos-dylibs.zip/openrct2-libs-v${{ needs.get_version.outputs.version }}-x64-osx-openrct2-macos-dylibs.zip
           ./macos_build.sh
       - name: Upload zip as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: openrct2-libs-v${{ needs.get_version.outputs.version }}-universal-macos-dylibs.zip
           path: openrct2-libs-v${{ needs.get_version.outputs.version }}-universal-macos-dylibs.zip
@@ -142,7 +142,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           merge-multiple: true
       - name: Concatenate sha256 files
@@ -161,7 +161,7 @@ jobs:
           echo "\`\`\`" >> release_notes.txt
           echo "" >> release_notes.txt
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             openrct2-libs-v${{ needs.get_version.outputs.version }}-sha256sums.txt

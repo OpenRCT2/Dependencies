@@ -1,6 +1,6 @@
 {
     "name": "openrct2-dependencies",
-    "version-string": "11",
+    "version-string": "12",
     "description": "Dependencies for OpenRCT2",
     "dependencies": [
         "benchmark",
@@ -20,19 +20,17 @@
         "libflac",
         "libogg",
         "libpng",
+        {
+            "name": "libressl",
+            "platform": "!windows"
+        },
         "libvorbis",
         {
             "name": "libzip",
             "default-features": false
         },
         "nlohmann-json",
-        "openal-soft",
-        {
-            "name": "libressl",
-            "platform": "!windows"
-        },
         "sdl2",
-        "speexdsp",
         "zlib",
         "zstd"
     ],
@@ -41,12 +39,7 @@
             "name": "breakpad",
             "version": "2022-07-12#5",
             "$explanation": "https://github.com/OpenRCT2/OpenRCT2/issues/22003"
-        },
-        {
-            "name": "nlohmann-json",
-            "$explanation": "3.12.0 contains a major issue related to utf8 strings. Should be fixed when 3.12.1 releases",
-            "version": "3.11.3#1"
         }
     ],
-    "builtin-baseline": "120deac3062162151622ca4860575a33844ba10b"
+    "builtin-baseline": "30ac93520ae90b0940ba32276fe2b96c98b5d6ff"
 }
